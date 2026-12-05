@@ -3,7 +3,7 @@
 **Lumen** é o site de portfólio de duas irmãs fotógrafas apaixonadas por capturar momentos que contam histórias. O projeto apresenta uma identidade visual elegante e moderna, com uma galeria interativa, seção "Sobre Nós" e informações de contato, desenvolvido para oferecer uma experiência de usuário dinâmica e responsiva.
 
 ![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000?logo=vercel)
-![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js)
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?logo=tailwind-css)
 
 ## 🚀 Demonstração
@@ -26,31 +26,42 @@ A Lumen Photography foi criada para ser a vitrine digital de duas fotógrafas qu
 
 Este projeto foi construído com as seguintes tecnologias:
 
-- **[Next.js 14](https://nextjs.org/):** Framework React para renderização e estruturação do site (Pages Router).
-- **[React](https://reactjs.org/):** Biblioteca para construção da interface do usuário.
-- **[Tailwind CSS](https://tailwindcss.com/):** Framework de CSS utilitário para estilização rápida e responsiva.
+- **[Next.js 16](https://nextjs.org/):** Framework React para renderização e estruturação do site (Pages Router).
+- **[React 19](https://react.dev/):** Biblioteca para construção da interface do usuário.
+- **[Tailwind CSS 4](https://tailwindcss.com/):** Framework de CSS utilitário para estilização rápida e responsiva.
+- **[Docker](https://www.docker.com/):** Empacotamento da aplicação para rodar em qualquer ambiente.
 - **[Vercel](https://vercel.com/):** Plataforma para deploy e hospedagem.
 
 ## 📦 Estrutura de Pastas
 
 A estrutura principal do projeto é:
 
-Lumen/\
-├── public/ # Arquivos estáticos (imagens, ícones, etc.)\
-├── src/\
-│ └── pages/ # Diretório principal do Next.js (Pages Router)\
-│ ├── api/ # Rotas de API\
-│ ├── _app.js # Componente principal da aplicação\
-│ ├── _document.js # Personalização do documento HTML\
-│ └── index.js # Página inicial\
-├── .eslintrc.json # Configuração do ESLint\
-├── .gitignore # Arquivos ignorados pelo Git\
-├── jsconfig.json # Configuração do caminho base para importações\
-├── next.config.mjs # Configuração do Next.js\
-├── package.json # Dependências e scripts do projeto\
-├── postcss.config.mjs # Configuração do PostCSS para o Tailwind\
-└── tailwind.config.js # Configuração do Tailwind CSS\
+```
+Lumen/
+├── public/             # Arquivos estáticos (favicon, vídeo)
+├── src/
+│   ├── assets/         # Imagens e ícones
+│   ├── components/     # Seções da landing page
+│   ├── pages/          # Pages Router do Next.js
+│   └── styles/         # Tema do Tailwind e estilos globais
+├── Dockerfile          # Build multi-stage de produção
+├── compose.yaml        # Execução com Docker Compose
+├── eslint.config.mjs
+├── next.config.mjs
+└── postcss.config.mjs
+```
 
+
+## 🐳 Executando com Docker
+
+Com Docker e Docker Compose instalados:
+
+```bash
+docker compose up -d --build   # sobe em http://localhost:3000
+docker compose down            # encerra
+```
+
+Para usar outra porta: `PORT=8080 docker compose up -d --build`.
 
 ## 💻 Como Executar o Projeto Localmente
 
@@ -58,7 +69,7 @@ Para rodar este projeto em sua máquina, siga os passos abaixo.
 
 ### Pré-requisitos
 
-Certifique-se de ter o Node.js (versão 18 ou superior) e o npm (ou yarn, pnpm) instalados.
+Certifique-se de ter o Node.js (versão 20.9 ou superior; a recomendada está no `.nvmrc`) e o npm (ou yarn, pnpm) instalados.
 
 ### Passo a Passo
 

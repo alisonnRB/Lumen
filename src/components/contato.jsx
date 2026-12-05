@@ -1,36 +1,38 @@
 import Link from "next/link";
 import Image from "next/image";
-import contato from '../assets/contato.jpg';
+import contato from "../assets/contato.jpg";
 
 export default function Contato() {
     return (
-        <section className="w-[100%] mt-36 pb-20">
+        <section className="grid items-center gap-14 px-6 pt-28 pb-16 md:grid-cols-2 md:gap-[6vw] md:px-[8vw] md:pt-40">
 
-            <div className="w-[100%] flex justify-center gap-8">
-
-                <div className="relative flex max-w-[30%] top-[2rem]">
+            {/* o recuo à direita reserva o espaço da moldura deslocada */}
+            <div className="mx-auto w-full max-w-[26rem] pr-[14%]">
+                <div className="relative">
+                    <div aria-hidden="true" className="absolute inset-0 translate-x-[16%] -translate-y-[12%] border-[clamp(2px,.4vw,8px)] border-page" />
                     <Image
                         src={contato}
-                        alt="Fotografia em familia feita pela Lumem para recordar a importancia de registrar momentos"
-                        style={{ objectFit: 'contain' }}
-                        quality={100}
-                        className="z-20"
+                        alt="Fotografia em família feita pela Lumens para recordar a importância de registrar momentos"
+                        sizes="(min-width: 768px) 26rem, 80vw"
+                        quality={85}
+                        className="relative h-auto w-full"
                     />
-
-                    <div className="w-[100%] h-[100%] absolute border-solid border-page border-[.5vw] ml-[17%] mt-[-17%] z-10"></div>
                 </div>
+            </div>
 
-                <div className="relative flex flex-col items-center justify-center w-[45%] gap-14">
+            <div className="@container flex flex-col items-center gap-10 text-center">
+                <h2 className="text-[clamp(1.25rem,6cqw,3rem)] leading-snug text-page">
+                    CRIE MOMENTOS<br /> RECORDE EMOÇÕES
+                </h2>
 
-                    <h1 className="contact-title text-page text-center">CRIE MOMENTOS<br /> RECORDE EMOÇÕES</h1>
-
-                    <Link href={'https://www.instagram.com/'}>
-                        <div className="contact-buton bg-page px-5 py-2 cursor-pointer">
-                            ENTRE EM CONTATO
-                        </div>
-                    </Link>
-
-                </div>
+                <Link
+                    href="https://www.instagram.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-page px-5 py-3 text-[clamp(1rem,0.6rem+1.2vw,2rem)] text-bg transition-opacity hover:opacity-85"
+                >
+                    ENTRE EM CONTATO
+                </Link>
             </div>
 
         </section>

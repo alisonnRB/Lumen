@@ -1,35 +1,28 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
-@import url('./init.css');
-@import url('./about.css');
-@import url('./vision.css');
-@import url('./portifolio.css');
-@import url('./contato.css');
-@import url('./footer.css');
-
-body,
-html {
-  margin: 0;
-  padding: 0;
-  outline: none;
-  overflow-x: hidden;
-  scroll-behavior: smooth;
+@theme {
+  --color-bg: #0e0e0e;
+  --color-page: #f5f5f5;
 }
 
-@media screen and (min-width: 3000px) {
-  body {
-    padding-inline: calc(100dvw - 3000px);
-    background-color: #000000;
-  }
+@theme inline {
+  --font-sans: var(--font-libre), "Libre Baskerville", serif;
+}
 
-  .vision-content {
-    padding-inline: calc(100dvw - 3000px);
-    position: relative;
-    right: calc(100dvw - 3000px);
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }
 
 ::-webkit-scrollbar {

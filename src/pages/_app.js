@@ -1,5 +1,13 @@
 import "@/styles/globals.css";
 import Head from "next/head";
+import { Libre_Baskerville } from "next/font/google";
+
+const libre = Libre_Baskerville({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
 
 export default function App({ Component, pageProps }) {
 
@@ -22,7 +30,15 @@ export default function App({ Component, pageProps }) {
         <meta name="twitter:site" content="@LumensFotografia" />
         <link rel="canonical" href="https://www.lumensfotografia.com.br" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#0e0e0e" />
       </Head>
+
+      {/* define a variável também no :root para o body herdar a fonte */}
+      <style jsx global>{`
+        :root {
+          --font-libre: ${libre.style.fontFamily};
+        }
+      `}</style>
 
       <Component {...pageProps} />
     </>
