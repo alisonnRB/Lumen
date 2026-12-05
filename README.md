@@ -1,116 +1,99 @@
+<div align="center">
+
 # 📸 Lumen Photography
 
-**Lumen** é o site de portfólio de duas irmãs fotógrafas apaixonadas por capturar momentos que contam histórias. O projeto apresenta uma identidade visual elegante e moderna, com uma galeria interativa, seção "Sobre Nós" e informações de contato, desenvolvido para oferecer uma experiência de usuário dinâmica e responsiva.
+**Site-portfólio de um estúdio de fotografia: galeria por categorias, vídeo sob demanda e uma identidade visual elegante que converte visitantes em clientes.**
 
-![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000?logo=vercel)
-![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?logo=tailwind-css)
+[![Demo](https://img.shields.io/badge/demo-online-2ea44f?style=for-the-badge&logo=vercel)](https://lumen-rho.vercel.app/)
 
-## 🚀 Demonstração
+![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 
-Acesse o site em produção: [https://lumen-rho.vercel.app/](https://lumen-rho.vercel.app/)
+**[🔗 Ver o site no ar](https://lumen-rho.vercel.app/)**
 
-## ✨ Sobre o Projeto
+</div>
 
-A Lumen Photography foi criada para ser a vitrine digital de duas fotógrafas que transformam cada clique em uma obra de arte. O site comunica a paixão pela fotografia e a habilidade de capturar a essência única de cada cliente, destacando momentos que serão apreciados por gerações.
+---
 
-### Navegação e Seções
+## 🎯 Propósito
 
-- **Hero:** Apresentação visual impactante com a chamada "Veja o melhor de você".
-- **About:** Explica a missão da Lumen, destacando a experiência e a paixão das fotógrafas.
-- **Portfolio:** Galeria interativa com categorias como Model, Book e Product.
-- **Call to Action:** Convite para criar momentos e registrar emoções, com botão para contato.
-- **Contato:** Área para clientes entrarem em contato.
+Para quem vive de fotografia, o site é o cartão de visitas: o cliente decide em poucos segundos se o estilo combina com o que procura. A **Lumen** é o portfólio de duas irmãs fotógrafas e foi criada para apresentar o trabalho delas (ensaios de modelo, books e fotos de produto), contar a história do estúdio e levar o visitante até o contato.
 
-## 🛠️ Tecnologias Utilizadas
+O desafio foi equilibrar impacto visual (muitas imagens e vídeo) com carregamento rápido no celular.
 
-Este projeto foi construído com as seguintes tecnologias:
+## ✨ Funcionalidades
 
-- **[Next.js 16](https://nextjs.org/):** Framework React para renderização e estruturação do site (Pages Router).
-- **[React 19](https://react.dev/):** Biblioteca para construção da interface do usuário.
-- **[Tailwind CSS 4](https://tailwindcss.com/):** Framework de CSS utilitário para estilização rápida e responsiva.
-- **[Docker](https://www.docker.com/):** Empacotamento da aplicação para rodar em qualquer ambiente.
-- **[Vercel](https://vercel.com/):** Plataforma para deploy e hospedagem.
+- **Hero** com a chamada "Veja o melhor de você".
+- **Sobre nós** com a missão e a experiência das fotógrafas.
+- **Portfólio** com categorias Model, Book e Product, incluindo um vídeo de ensaio.
+- **Chamada para ação** e **área de contato**.
+- Layout responsivo do celular ao desktop.
 
-## 📦 Estrutura de Pastas
+## 💡 Destaques técnicos
 
-A estrutura principal do projeto é:
+- **Vídeo carregado só quando aparece na tela**: com `IntersectionObserver` (`react-intersection-observer`) e `preload="none"`, o vídeo não pesa no primeiro carregamento e pausa ao sair da tela.
+- **Respeita `prefers-reduced-motion`**: quem pede menos movimento no sistema vê a miniatura em vez do vídeo em loop.
+- **Imagens otimizadas** com `next/image` e `sharp` (formatos modernos, tamanhos responsivos e lazy loading).
+- **Tipografia fluida** com `clamp()`, sem breakpoints para cada tamanho de tela.
+- **Acessibilidade**: textos alternativos e `aria-label` descritivo no vídeo.
+- **Docker** com build multi-stage de produção.
 
-```
-Lumen/
-├── public/             # Arquivos estáticos (favicon, vídeo)
-├── src/
-│   ├── assets/         # Imagens e ícones
-│   ├── components/     # Seções da landing page
-│   ├── pages/          # Pages Router do Next.js
-│   └── styles/         # Tema do Tailwind e estilos globais
-├── Dockerfile          # Build multi-stage de produção
-├── compose.yaml        # Execução com Docker Compose
-├── eslint.config.mjs
-├── next.config.mjs
-└── postcss.config.mjs
-```
+## 🛠️ Stack
 
+| Camada | Tecnologias |
+|---|---|
+| Front-end | Next.js 16 (Pages Router), React 19 |
+| Estilo | Tailwind CSS 4 |
+| Performance | `next/image`, `sharp`, `react-intersection-observer` |
+| Infra | Docker, Docker Compose, Vercel |
 
-## 🐳 Executando com Docker
+## 🚀 Como executar
 
-Com Docker e Docker Compose instalados:
+### Com Docker
 
 ```bash
-docker compose up -d --build   # sobe em http://localhost:3000
-docker compose down            # encerra
+docker compose up -d --build   # http://localhost:3000
+docker compose down            # parar
 ```
 
 Para usar outra porta: `PORT=8080 docker compose up -d --build`.
 
-## 💻 Como Executar o Projeto Localmente
+### Sem Docker (Node.js 20.9+, versão recomendada no `.nvmrc`)
 
-Para rodar este projeto em sua máquina, siga os passos abaixo.
+```bash
+git clone https://github.com/alisonnRB/Lumen.git
+cd Lumen
+npm install
+npm run dev   # http://localhost:3000
+```
 
-### Pré-requisitos
+## 📁 Estrutura
 
-Certifique-se de ter o Node.js (versão 20.9 ou superior; a recomendada está no `.nvmrc`) e o npm (ou yarn, pnpm) instalados.
+```
+Lumen/
+├── public/             # Favicon e vídeo
+├── src/
+│   ├── assets/         # Imagens e ícones
+│   ├── components/     # Seções da landing page (hero, sobre, portfólio, contato…)
+│   ├── pages/          # Pages Router do Next.js
+│   └── styles/         # Tema do Tailwind e estilos globais
+├── Dockerfile          # Build multi-stage de produção
+└── compose.yaml
+```
 
-### Passo a Passo
+## 🗺️ Próximos passos
 
-1.  **Clone o repositório:**
-    ```bash
-    git clone https://github.com/alisonnRB/Lumen.git
-    cd Lumen
-    ```
+- Galeria conectada a um CMS, para as fotógrafas atualizarem as fotos sozinhas.
+- Formulário de contato funcional (EmailJS ou API própria).
+- Animações de entrada nas seções.
+- Melhorias de SEO (metadados por seção e dados estruturados).
 
-2. **Instale as dependências:**
-  ```bash
-  npm install
-  # ou
-  yarn install
-  # ou
-  pnpm install
-  ```
+## 👤 Autor
 
-3. **Execute o servidor de desenvolvimento:**
-  ```bash
-  npm run dev
-  # ou
-  yarn dev
-  # ou
-  pnpm dev
-  # ou
-  bun dev
-  ```
+Desenvolvido por **Álison De Rozado Batista**.
 
-4. **Abra o navegador:**\
-Acesse http://localhost:3000 para ver o resultado.
-
-
-## 🧠 Aprendizados e Melhorias Futuras
-
-Este projeto foi uma excelente oportunidade para praticar a criação de portfólios elegantes com Next.js e Tailwind CSS. Para o futuro, algumas melhorias podem ser implementadas:
-
-    Galeria Dinâmica: Conectar a galeria a um CMS para facilitar a atualização das fotos.
-
-    Formulário de Contato: Tornar o formulário de contato funcional (ex: com EmailJS ou uma API).
-
-    Animações: Adicionar animações mais suaves e interativas para melhorar a experiência do usuário.
-
-    SEO: Aprimorar ainda mais as práticas de SEO para aumentar a visibilidade nos mecanismos de busca.
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/alisonrbatista/)
+[![Portfólio](https://img.shields.io/badge/Portf%C3%B3lio-111111?style=flat-square&logo=vercel&logoColor=white)](https://new-portifolio-iota.vercel.app)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/alisonnRB)
